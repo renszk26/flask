@@ -1,10 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Editar post{% endblock %}
-{% block header %}<h1>Editar post</h1>{% endblock %}
-{% block content %}<form method="post" enctype="multipart/form-data" class="card card-body shadow-sm mb-3">
-  <label class="form-label" for="title">Título</label><input class="form-control mb-3" name="title" id="title" value="{{ request.form.get('title', post.title) }}" maxlength="255" required>
-  <label class="form-label" for="body">Texto</label><textarea class="form-control mb-3" name="body" id="body" rows="6">{{ request.form.get('body', post.body) }}</textarea>
-  {% if post.imagem_post %}<img class="img-thumbnail mb-3 align-self-start" width="200" src="{{ url_for('static', filename='uploads/' ~ post.imagem_post) }}" alt="Imagem atual">{% endif %}
-  <label class="form-label" for="imagem_post">Substituir imagem (opcional)</label><input class="form-control mb-3" type="file" name="imagem_post" id="imagem_post" accept="image/jpeg,image/png,image/gif,image/webp">
-  <button class="btn btn-primary align-self-start" type="submit">Salvar</button>
-</form><form action="{{ url_for('blog.delete', id=post.id) }}" method="post"><button class="btn btn-outline-danger" type="submit" onclick="return confirm('Excluir este post?')">Excluir</button></form>{% endblock %}
+{% block title %}Editar publicação{% endblock %}
+{% block header %}<p class="eyebrow">Sua publicação</p><h1>Editar publicação</h1><p class="lead-copy mb-0">Atualize o conteúdo e salve suas alterações.</p>{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card m3-card shadow-sm form-panel mb-4"><div class="card-body">
+  <p class="help-text">O título é obrigatório.</p>
+  <div class="mb-4"><label class="form-label" for="title">Título</label><input class="form-control" name="title" id="title" value="{{ request.form.get('title', post.title) }}" maxlength="255" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
+  <div class="mb-4"><label class="form-label" for="body">Texto (opcional)</label><textarea class="form-control" name="body" id="body" rows="6">{{ request.form.get('body', post.body) }}</textarea></div>
+  {% if post.imagem_post %}<p class="form-label">Imagem atual</p><img class="img-thumbnail mb-3" width="200" src="{{ url_for('static', filename='uploads/' ~ post.imagem_post) }}" alt="Imagem atual da publicação {{ post.title }}">{% endif %}
+  <div class="mb-4"><label class="form-label" for="imagem_post">Substituir imagem (opcional)</label><input class="form-control" type="file" name="imagem_post" id="imagem_post" accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="image-help{% if messages %} form-errors{% endif %}"><span class="form-hint" id="image-help">JPG, PNG, GIF ou WebP. Deixe vazio para manter a imagem atual. Requisição de até 5 MB.</span></div>
+  <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit">Salvar alterações</button><a class="btn btn-outline-primary" href="{{ url_for('blog.index') }}">Cancelar</a></div>
+</div></form>
+<form action="{{ url_for('blog.delete', id=post.id) }}" method="post"><button class="btn btn-outline-danger" type="submit" onclick="return confirm('Excluir esta publicação? Esta ação não pode ser desfeita.')">Excluir publicação</button></form>
+{% endblock %}

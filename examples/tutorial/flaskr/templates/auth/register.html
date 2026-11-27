@@ -1,9 +1,12 @@
 {% extends 'base.html' %}
 {% block title %}Cadastro{% endblock %}
-{% block header %}<h1>Cadastro</h1>{% endblock %}
-{% block content %}<form method="post" enctype="multipart/form-data" class="card card-body shadow-sm mx-auto" style="max-width: 35rem">
-  <label class="form-label" for="username">Usuário</label><input class="form-control mb-3" name="username" id="username" value="{{ request.form.get('username', '') }}" maxlength="150" required>
-  <label class="form-label" for="password">Senha</label><input class="form-control mb-3" type="password" name="password" id="password" required>
-  <label class="form-label" for="avatar">Foto de perfil (opcional)</label><input class="form-control mb-3" type="file" name="avatar" id="avatar" accept="image/jpeg,image/png,image/gif,image/webp">
-  <button class="btn btn-primary" type="submit">Cadastrar</button>
-</form>{% endblock %}
+{% block header %}<p class="eyebrow">Faça parte</p><h1>Criar conta</h1><p class="lead-copy mb-0">Crie seu perfil para publicar suas ideias.</p>{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card m3-card shadow-sm form-panel"><div class="card-body">
+  <p class="help-text">Usuário e senha são obrigatórios.</p>
+  <div class="mb-4"><label class="form-label" for="username">Usuário</label><input class="form-control" name="username" id="username" value="{{ request.form.get('username', '') }}" maxlength="150" autocomplete="username" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
+  <div class="mb-4"><label class="form-label" for="password">Senha</label><input class="form-control" type="password" name="password" id="password" autocomplete="new-password" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
+  <div class="mb-4"><label class="form-label" for="avatar">Foto de perfil (opcional)</label><input class="form-control" type="file" name="avatar" id="avatar" accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="avatar-help{% if messages %} form-errors{% endif %}"><span id="avatar-help" class="form-hint">JPG, PNG, GIF ou WebP. Requisição de até 5 MB.</span></div>
+  <button class="btn btn-primary" type="submit">Criar conta</button><p class="mt-4 mb-0">Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a>.</p>
+</div></form>
+{% endblock %}

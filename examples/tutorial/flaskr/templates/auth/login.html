@@ -1,8 +1,12 @@
 {% extends 'base.html' %}
 {% block title %}Entrar{% endblock %}
-{% block header %}<h1>Entrar</h1>{% endblock %}
-{% block content %}<form method="post" class="card card-body shadow-sm mx-auto" style="max-width: 35rem">
-  <label class="form-label" for="username">Usuário</label><input class="form-control mb-3" name="username" id="username" required>
-  <label class="form-label" for="password">Senha</label><input class="form-control mb-3" type="password" name="password" id="password" required>
+{% block header %}<p class="eyebrow">Bem-vindo de volta</p><h1>Entrar</h1><p class="lead-copy mb-0">Acesse sua conta para compartilhar e editar publicações.</p>{% endblock %}
+{% block content %}
+<form method="post" class="card m3-card shadow-sm form-panel"><div class="card-body">
+  <p class="help-text">Todos os campos são obrigatórios.</p>
+  <div class="mb-4"><label class="form-label" for="username">Usuário</label><input class="form-control" name="username" id="username" value="{{ request.form.get('username', '') }}" autocomplete="username" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
+  <div class="mb-4"><label class="form-label" for="password">Senha</label><input class="form-control" type="password" name="password" id="password" autocomplete="current-password" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
   <button class="btn btn-primary" type="submit">Entrar</button>
-</form>{% endblock %}
+  <p class="mt-4 mb-0">Ainda não tem conta? <a href="{{ url_for('auth.register') }}">Cadastre-se</a>.</p>
+</div></form>
+{% endblock %}

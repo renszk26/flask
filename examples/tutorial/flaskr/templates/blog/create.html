@@ -1,9 +1,12 @@
 {% extends 'base.html' %}
-{% block title %}Novo post{% endblock %}
-{% block header %}<h1>Novo post</h1>{% endblock %}
-{% block content %}<form method="post" enctype="multipart/form-data" class="card card-body shadow-sm">
-  <label class="form-label" for="title">Título</label><input class="form-control mb-3" name="title" id="title" value="{{ request.form.get('title', '') }}" maxlength="255" required>
-  <label class="form-label" for="body">Texto</label><textarea class="form-control mb-3" name="body" id="body" rows="6">{{ request.form.get('body', '') }}</textarea>
-  <label class="form-label" for="imagem_post">Imagem (opcional)</label><input class="form-control mb-3" type="file" name="imagem_post" id="imagem_post" accept="image/jpeg,image/png,image/gif,image/webp">
-  <button class="btn btn-primary align-self-start" type="submit">Publicar</button>
-</form>{% endblock %}
+{% block title %}Nova publicação{% endblock %}
+{% block header %}<p class="eyebrow">Compartilhe uma ideia</p><h1>Nova publicação</h1><p class="lead-copy mb-0">Conte sua história e, se quiser, adicione uma imagem.</p>{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card m3-card shadow-sm form-panel"><div class="card-body">
+  <p class="help-text">O título é obrigatório.</p>
+  <div class="mb-4"><label class="form-label" for="title">Título</label><input class="form-control" name="title" id="title" value="{{ request.form.get('title', '') }}" maxlength="255" required {% if messages %}aria-describedby="form-errors"{% endif %}></div>
+  <div class="mb-4"><label class="form-label" for="body">Texto (opcional)</label><textarea class="form-control" name="body" id="body" rows="6">{{ request.form.get('body', '') }}</textarea></div>
+  <div class="mb-4"><label class="form-label" for="imagem_post">Imagem (opcional)</label><input class="form-control" type="file" name="imagem_post" id="imagem_post" accept="image/jpeg,image/png,image/gif,image/webp" aria-describedby="image-help{% if messages %} form-errors{% endif %}"><span class="form-hint" id="image-help">JPG, PNG, GIF ou WebP. Requisição de até 5 MB.</span></div>
+  <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit">Publicar</button><a class="btn btn-outline-primary" href="{{ url_for('blog.index') }}">Cancelar</a></div>
+</div></form>
+{% endblock %}

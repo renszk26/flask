@@ -28,3 +28,11 @@ def test_painel_nao_persiste(client, app):
         assert "Informe salário válido".encode() in client.post("/painel", data={"tipo": "decimo", "salario": salario, "meses": meses}).data
     with app.app_context():
         assert before == (db.session.scalar(select(func.count(User.id))), db.session.scalar(select(func.count(Post.id))))
+
+
+def test_erro_preserva_valores_e_associa_mensagem(client):
+    response = client.post("/painel", data={"tipo": "decimo", "salario": "3000", "meses": "13"})
+    assert b'id="form-errors"' in response.data
+    assert b'aria-describedby="meses-help form-errors"' in response.data
+    assert b'value="3000"' in response.data
+    assert b'value="13"' in response.data

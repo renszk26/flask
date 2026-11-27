@@ -1,29 +1,17 @@
-import sqlite3
+from sqlalchemy import inspect
 
-import pytest
-
-from flaskr.db import get_db
+from flaskr.models import db, Post
 
 
-def test_get_close_db(app):
+def test_models_and_relationship(app):
     with app.app_context():
-        db = get_db()
-        assert db is get_db()
-
-    with pytest.raises(sqlite3.ProgrammingError) as e:
-        db.execute("SELECT 1")
-
-    assert "closed" in str(e.value)
+        assert {"user", "post"}.issubset(inspect(db.engine).get_table_names())
+        assert db.session.get(Post, 1).author.username == "test"
 
 
-def test_init_db_command(runner, monkeypatch):
-    class Recorder:
-        called = False
-
-    def fake_init_db():
-        Recorder.called = True
-
-    monkeypatch.setattr("flaskr.db.init_db", fake_init_db)
+def test_init_db_does_not_delete_data(app, runner):
     result = runner.invoke(args=["init-db"])
+    assert result.exit_code == 0
     assert "Initialized" in result.output
-    assert Recorder.called
+    with app.app_context():
+        assert db.session.get(Post, 1) is not None

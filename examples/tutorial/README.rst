@@ -1,68 +1,42 @@
-Flaskr
-======
+Flaskr — avaliação de backend
+=============================
 
-The basic blog app built in the Flask `tutorial`_.
+Aplicação baseada no tutorial Flaskr do Flask 3.1.3, com Flask-SQLAlchemy,
+Bootstrap 5, uploads de imagens e painel de cálculos financeiros.
 
-.. _tutorial: https://flask.palletsprojects.com/tutorial/
+Instalação e execução
+---------------------
 
+Requer Python 3.10 ou superior. A partir deste diretório::
 
-Install
--------
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -e '.[test]'
+    flask --app flaskr init-db
+    flask --app flaskr run --debug
 
-**Be sure to use the same version of the code as the version of the docs
-you're reading.** You probably want the latest tagged version, but the
-default Git version is the main branch. ::
+No Windows, ative o ambiente com ``.venv\Scripts\activate``. Acesse
+http://127.0.0.1:5000/; o painel está em http://127.0.0.1:5000/painel.
+Para executar os testes: ``pytest``.
 
-    # clone the repository
-    $ git clone https://github.com/pallets/flask
-    $ cd flask
-    # checkout the correct version
-    $ git tag  # shows the tagged versions
-    $ git checkout latest-tag-found-above
-    $ cd examples/tutorial
+O banco SQLite fica em ``instance/flaskr.sqlite``. ``init-db`` cria tabelas
+ausentes, sem apagar dados. O esquema antigo do tutorial não é migrado
+automaticamente: faça backup e use um banco novo ou migre os dados antes de
+utilizar uma instalação existente. Imagens ficam em ``flaskr/static/uploads``;
+o diretório é criado no primeiro upload e não é versionado. São aceitos JPEG,
+PNG, GIF e WebP válidos, com até 5 MiB por requisição.
 
-Create a virtualenv and activate it::
+Configure ``SECRET_KEY`` no ambiente ou em ``instance/config.py`` com um valor
+aleatório antes de qualquer uso fora do ambiente de desenvolvimento. O
+Bootstrap é carregado por CDN e requer conexão com a internet.
 
-    $ python3 -m venv .venv
-    $ . .venv/bin/activate
+Premissas dos cálculos
+----------------------
 
-Or on Windows cmd::
+O IRPF estima o imposto mensal de 2026 a partir do salário bruto, com o
+desconto simplificado de R$ 607,20 e a redução da tabela mensal. Não calcula
+INSS nem considera outras deduções. Fonte: https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/tabelas/2026
 
-    $ py -3 -m venv .venv
-    $ .venv\Scripts\activate.bat
-
-Install Flaskr::
-
-    $ pip install -e .
-
-Or if you are using the main branch, install Flask from source before
-installing Flaskr::
-
-    $ pip install -e ../..
-    $ pip install -e .
-
-
-Run
----
-
-.. code-block:: text
-
-    $ flask --app flaskr init-db
-    $ flask --app flaskr run --debug
-
-Open http://127.0.0.1:5000 in a browser.
-
-
-Test
-----
-
-::
-
-    $ pip install '.[test]'
-    $ pytest
-
-Run with coverage report::
-
-    $ coverage run -m pytest
-    $ coverage report
-    $ coverage html  # open htmlcov/index.html in a browser
+O 13º é uma estimativa bruta (salário base × meses considerados / 12), para
+meses inteiros de 0 a 12; não representa a rescisão completa. Os valores dos
+formulários são processados em memória e não são gravados no banco.

@@ -1,0 +1,33 @@
+from datetime import datetime, timezone
+
+import click
+from flask.cli import with_appcontext
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(150), unique=True, nullable=False)
+    password = db.Column(db.String(255), nullable=False)
+    avatar = db.Column(db.String(255))
+    posts = db.relationship("Post", back_populates="author")
+
+
+class Post(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    author_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    created = db.Column(db.DateTime, nullable=False, default=lambda: datetime.now(timezone.utc))
+    title = db.Column(db.String(255), nullable=False)
+    body = db.Column(db.Text, nullable=False)
+    imagem_post = db.Column(db.String(255))
+    author = db.relationship("User", back_populates="posts")
+
+
+@click.command("init-db")
+@with_appcontext
+def init_db_command():
+    """Create missing tables without deleting existing data."""
+    db.create_all()
+    click.echo("Initialized the database.")

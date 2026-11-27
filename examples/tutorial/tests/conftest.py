@@ -1,46 +1,38 @@
-import os
-import tempfile
+from datetime import datetime
 
 import pytest
+from werkzeug.security import generate_password_hash
 
 from flaskr import create_app
-from flaskr.db import get_db
-from flaskr.db import init_db
-
-# read in SQL for populating test data
-with open(os.path.join(os.path.dirname(__file__), "data.sql"), "rb") as f:
-    _data_sql = f.read().decode("utf8")
+from flaskr.models import db, Post, User
 
 
 @pytest.fixture
-def app():
-    """Create and configure a new app instance for each test."""
-    # create a temporary file to isolate the database for each test
-    db_fd, db_path = tempfile.mkstemp()
-    # create the app with common test config
-    app = create_app({"TESTING": True, "DATABASE": db_path})
-
-    # create the database and load test data
+def app(tmp_path):
+    app = create_app({"TESTING": True, "SQLALCHEMY_DATABASE_URI": "sqlite:///:memory:", "UPLOAD_FOLDER": str(tmp_path)})
     with app.app_context():
-        init_db()
-        get_db().executescript(_data_sql)
-
+        db.create_all()
+        db.session.add_all([
+            User(username="test", password=generate_password_hash("test")),
+            User(username="other", password=generate_password_hash("other")),
+        ])
+        db.session.flush()
+        db.session.add(Post(title="test title", body="test\nbody", author_id=1, created=datetime(2018, 1, 1)))
+        db.session.commit()
     yield app
-
-    # close and remove the temporary database
-    os.close(db_fd)
-    os.unlink(db_path)
+    with app.app_context():
+        db.session.remove()
+        db.drop_all()
+        db.engine.dispose()
 
 
 @pytest.fixture
 def client(app):
-    """A test client for the app."""
     return app.test_client()
 
 
 @pytest.fixture
 def runner(app):
-    """A test runner for the app's Click commands."""
     return app.test_cli_runner()
 
 
@@ -49,9 +41,7 @@ class AuthActions:
         self._client = client
 
     def login(self, username="test", password="test"):
-        return self._client.post(
-            "/auth/login", data={"username": username, "password": password}
-        )
+        return self._client.post("/auth/login", data={"username": username, "password": password})
 
     def logout(self):
         return self._client.get("/auth/logout")

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Cálculos{% endblock %}
+{% block header %}<h1>Painel de cálculos</h1><p class="text-body-secondary">Estimativas processadas apenas nesta requisição.</p>{% endblock %}
+{% block content %}<div class="row g-4">
+  <div class="col-md-6"><section class="card shadow-sm h-100"><div class="card-body"><h2 class="h4">IRPF mensal — 2026</h2>
+    <p>Estimativa com desconto simplificado de R$ 607,20 e redução mensal de 2026. Não considera INSS, dependentes ou outras deduções; o resultado efetivo pode variar.</p>
+    <form method="post"><input type="hidden" name="tipo" value="irpf"><label class="form-label" for="salario-irpf">Salário bruto mensal (R$)</label><input class="form-control mb-3" id="salario-irpf" name="salario" type="number" min="0" max="1000000000" step="0.01" required><button class="btn btn-primary">Calcular IRPF</button></form>
+    {% if tipo == 'irpf' and resultado is not none %}<div class="alert alert-success mt-3 mb-0">Desconto estimado: R$ {{ '%.2f'|format(resultado) }}</div>{% endif %}
+  </div></section></div>
+  <div class="col-md-6"><section class="card shadow-sm h-100"><div class="card-body"><h2 class="h4">13º proporcional</h2>
+    <p>Estimativa bruta: salário base multiplicado pelos meses considerados no ano e dividido por 12. Não inclui outras verbas rescisórias.</p>
+    <form method="post"><input type="hidden" name="tipo" value="decimo"><label class="form-label" for="salario-decimo">Salário base (R$)</label><input class="form-control mb-3" id="salario-decimo" name="salario" type="number" min="0" max="1000000000" step="0.01" required><label class="form-label" for="meses">Meses considerados (0 a 12)</label><input class="form-control mb-3" id="meses" name="meses" type="number" min="0" max="12" step="1" required><button class="btn btn-primary">Calcular 13º</button></form>
+    {% if tipo == 'decimo' and resultado is not none %}<div class="alert alert-success mt-3 mb-0">13º proporcional bruto: R$ {{ '%.2f'|format(resultado) }}</div>{% endif %}
+  </div></section></div>
+</div>{% endblock %}

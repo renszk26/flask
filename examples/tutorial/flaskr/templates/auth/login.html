@@ -1,15 +1,8 @@
 {% extends 'base.html' %}
-
-{% block header %}
-  <h1>{% block title %}Log In{% endblock %}</h1>
-{% endblock %}
-
-{% block content %}
-  <form method="post">
-    <label for="username">Username</label>
-    <input name="username" id="username" required>
-    <label for="password">Password</label>
-    <input type="password" name="password" id="password" required>
-    <input type="submit" value="Log In">
-  </form>
-{% endblock %}
+{% block title %}Entrar{% endblock %}
+{% block header %}<h1>Entrar</h1>{% endblock %}
+{% block content %}<form method="post" class="card card-body shadow-sm mx-auto" style="max-width: 35rem">
+  <label class="form-label" for="username">Usuário</label><input class="form-control mb-3" name="username" id="username" required>
+  <label class="form-label" for="password">Senha</label><input class="form-control mb-3" type="password" name="password" id="password" required>
+  <button class="btn btn-primary" type="submit">Entrar</button>
+</form>{% endblock %}

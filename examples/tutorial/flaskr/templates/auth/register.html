@@ -1,15 +1,9 @@
 {% extends 'base.html' %}
-
-{% block header %}
-  <h1>{% block title %}Register{% endblock %}</h1>
-{% endblock %}
-
-{% block content %}
-  <form method="post">
-    <label for="username">Username</label>
-    <input name="username" id="username" required>
-    <label for="password">Password</label>
-    <input type="password" name="password" id="password" required>
-    <input type="submit" value="Register">
-  </form>
-{% endblock %}
+{% block title %}Cadastro{% endblock %}
+{% block header %}<h1>Cadastro</h1>{% endblock %}
+{% block content %}<form method="post" enctype="multipart/form-data" class="card card-body shadow-sm mx-auto" style="max-width: 35rem">
+  <label class="form-label" for="username">Usuário</label><input class="form-control mb-3" name="username" id="username" value="{{ request.form.get('username', '') }}" maxlength="150" required>
+  <label class="form-label" for="password">Senha</label><input class="form-control mb-3" type="password" name="password" id="password" required>
+  <label class="form-label" for="avatar">Foto de perfil (opcional)</label><input class="form-control mb-3" type="file" name="avatar" id="avatar" accept="image/jpeg,image/png,image/gif,image/webp">
+  <button class="btn btn-primary" type="submit">Cadastrar</button>
+</form>{% endblock %}

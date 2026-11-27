@@ -7,7 +7,9 @@ license = {file = "LICENSE.txt"}
 maintainers = [{name = "Pallets", email = "contact@palletsprojects.com"}]
 classifiers = ["Private :: Do Not Upload"]
 dependencies = [
-    "flask",
+    "flask>=3.1.3,<3.2",
+    "flask-sqlalchemy>=3.1,<4",
+    "Pillow>=10,<14",
 ]
 
 [project.urls]

@@ -1,4 +1,5 @@
 .venv/
+flaskr/static/uploads/
 *.pyc
 __pycache__/
 instance/

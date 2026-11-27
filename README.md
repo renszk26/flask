@@ -1,3 +1,41 @@
+# Avaliação de backend — Flaskr
+
+Este fork contém uma aplicação de publicações baseada no tutorial Flaskr do
+Flask 3.1.3, desenvolvida para uma avaliação prática de backend. O projeto
+está em [`examples/tutorial`](examples/tutorial/).
+
+## Funcionalidades
+
+- Cadastro e autenticação, com foto de perfil opcional e senhas protegidas por hash.
+- Criação, edição e exclusão de publicações, com imagens opcionais e acesso de edição restrito ao autor.
+- Painel de cálculos de IRPF mensal e 13º proporcional, sem persistir os valores informados.
+- Persistência com Flask-SQLAlchemy e SQLite, além de interface Bootstrap 5 inspirada no Material Design 3.
+
+## Como executar
+
+É necessário ter Python 3.10 ou superior e pip. Em Linux ou macOS:
+
+```bash
+git clone https://github.com/renszk26/flask.git
+cd flask/examples/tutorial
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test]'
+python -m flask --app flaskr init-db
+python -m flask --app flaskr run --debug
+```
+
+No Windows, ative o ambiente virtual com `.venv\Scripts\activate`. Acesse
+<http://127.0.0.1:5000/> e use `Ctrl+C` para encerrar o servidor. Para executar
+os testes, rode `python -m pytest` com o ambiente virtual ativado.
+
+Consulte o [README da aplicação](examples/tutorial/README.rst) para detalhes
+sobre configuração, acessibilidade, uploads e premissas dos cálculos.
+
+---
+
+## Projeto original: Flask
+
 <div align="center"><img src="https://raw.githubusercontent.com/pallets/flask/refs/heads/stable/docs/_static/flask-name.svg" alt="" height="150"></div>
 
 # Flask

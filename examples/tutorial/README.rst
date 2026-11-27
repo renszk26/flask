@@ -1,23 +1,56 @@
 Flaskr — avaliação de backend
 =============================
 
-Aplicação baseada no tutorial Flaskr do Flask 3.1.3, com Flask-SQLAlchemy,
-Bootstrap 5, uploads de imagens e painel de cálculos financeiros.
+Aplicação de publicações baseada no tutorial Flaskr do Flask 3.1.3, desenvolvida
+para a avaliação prática de backend. Utiliza Flask-SQLAlchemy, SQLite e uma
+interface responsiva com Bootstrap 5 e estilos inspirados no Material Design 3.
+
+Funcionalidades
+---------------
+
+* Cadastro e autenticação de usuários, com senha armazenada como hash e foto
+  de perfil opcional.
+* Publicação, edição e exclusão de posts. Apenas o autor pode editar ou
+  excluir sua publicação; posts podem conter uma imagem.
+* Painel de cálculos em ``/painel`` para estimar o IRPF mensal e o 13º salário
+  proporcional, sem salvar os valores informados.
+
+Interface e acessibilidade
+-------------------------
+
+A interface mantém o grid e os componentes do Bootstrap 5 exigidos pela
+atividade, com tokens de cor, formas e tipografia inspirados no Material 3.
+O tema claro ou escuro acompanha a preferência do sistema operacional.
+
+Entre os recursos implementados estão o link para pular ao conteúdo, indicadores
+visíveis de foco, rótulos e instruções nos formulários, mensagens de erro e
+respeito à preferência por movimento reduzido. Esses recursos não constituem
+certificação WCAG: a validação completa com leitores de tela, teclado, zoom e
+diferentes tamanhos de janela ainda é necessária.
 
 Instalação e execução
 ---------------------
 
-Requer Python 3.10 ou superior. A partir deste diretório::
+Requer Python 3.10 ou superior e pip. A partir de ``examples/tutorial``::
 
     python -m venv .venv
     source .venv/bin/activate
-    pip install -e '.[test]'
-    flask --app flaskr init-db
-    flask --app flaskr run --debug
+    python -m pip install -e '.[test]'
+    python -m flask --app flaskr init-db
+    python -m flask --app flaskr run --debug
 
 No Windows, ative o ambiente com ``.venv\Scripts\activate``. Acesse
 http://127.0.0.1:5000/; o painel está em http://127.0.0.1:5000/painel.
-Para executar os testes: ``pytest``.
+Para encerrar o servidor, pressione ``Ctrl+C``. Nas próximas execuções, ative
+o ambiente virtual e execute novamente o comando ``python -m flask --app flaskr
+run --debug``.
+
+Para executar os testes, com o ambiente virtual ativado::
+
+    python -m pytest
+
+Banco e arquivos
+----------------
 
 O banco SQLite fica em ``instance/flaskr.sqlite``. ``init-db`` cria tabelas
 ausentes, sem apagar dados. O esquema antigo do tutorial não é migrado
@@ -27,8 +60,9 @@ o diretório é criado no primeiro upload e não é versionado. São aceitos JPE
 PNG, GIF e WebP válidos, com até 5 MiB por requisição.
 
 Configure ``SECRET_KEY`` no ambiente ou em ``instance/config.py`` com um valor
-aleatório antes de qualquer uso fora do ambiente de desenvolvimento. O
-Bootstrap é carregado por CDN e requer conexão com a internet.
+aleatório antes de qualquer uso fora do ambiente de desenvolvimento. Bootstrap
+e Roboto são carregados de serviços externos e requerem conexão com a internet;
+a fonte possui alternativas locais caso não seja carregada.
 
 Premissas dos cálculos
 ----------------------
